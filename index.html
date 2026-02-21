@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BSphoenix | Links</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(-45deg, #6a11cb, #2575fc, #ff512f, #dd2476);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: white;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position:0% 50%;}
+      50% {background-position:100% 50%;}
+      100% {background-position:0% 50%;}
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .profile img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 4px solid #ff6b6b;
+      margin-bottom: 15px;
+      object-fit: cover;
+      box-shadow: 0 0 30px rgba(255, 107, 107, 0.7), 0 4px 20px rgba(0,0,0,0.6);
+      animation: fadeInUp 1.2s forwards, pulseGlow 3s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      from { box-shadow: 0 0 20px rgba(255, 107, 107, 0.5); }
+      to   { box-shadow: 0 0 40px rgba(255, 107, 107, 0.9); }
+    }
+
+    .profile h1 {
+      margin: 10px 0 5px;
+      font-size: 36px;
+      font-weight: bold;
+      text-shadow: 0 0 15px #ff4500;
+      animation: fadeInUp 1s forwards 0.3s;
+    }
+
+    .profile p {
+      margin: 0;
+      font-size: 18px;
+      opacity: 0.9;
+      animation: fadeInUp 1s forwards 0.5s;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 85%;
+      max-width: 420px;
+      margin: 35px auto 0;
+      animation: fadeInUp 1s forwards 0.7s;
+    }
+
+    .buttons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 17px;
+      font-size: 21px;
+      border-radius: 14px;
+      text-decoration: none;
+      color: white;
+      transition: all 0.35s;
+      font-weight: bold;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.4);
+    }
+
+    .buttons a i {
+      margin-right: 14px;
+      font-size: 28px;
+    }
+
+    .instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .tiktok { background: #000000; }
+    .youtube { background: #FF0000; }
+    .telegram { background: #0088cc; }
+    .facebook { background: #1877F2; }
+
+    .buttons a:hover {
+      transform: translateY(-6px) scale(1.06);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      filter: brightness(1.25);
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @media(max-width:500px){
+      .profile img { width: 120px; height: 120px; border-width: 3px; }
+      .profile h1 { font-size: 28px; }
+      .profile p { font-size: 16px; }
+      .buttons a { font-size: 19px; padding: 15px; }
+      .buttons a i { font-size: 24px; margin-right: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particleCanvas"></canvas>
+
+  <div class="container">
+    <div class="profile">
+      <img src="https://thumbs.dreamstime.com/b/phoenix-mascot-character-logo-design-e-sport-style-red-esport-158386142.jpg" alt="King BSphoenix">
+      <h1>BSphoenix</h1>
+      <p>Rising from the Ashes 🔥 | Addis Ababa</p>
+    </div>
+
+    <div class="buttons">
+      <a href="https://www.instagram.com/bsphoenix2?igsh=YzdvcGRkbmV2eHI3" target="_blank" class="instagram">
+        <i class="fab fa-instagram"></i> Instagram
+      </a>
+      <a href="https://www.tiktok.com/@bsphoenix5" target="_blank" class="tiktok">
+        <i class="fab fa-tiktok"></i> TikTok
+      </a>
+      <a href="https://www.youtube.com/@BSphoenix2" target="_blank" class="youtube">
+        <i class="fab fa-youtube"></i> YouTube
+      </a>
+      <a href="https://t.me/+ioXrkVSf71A0MmZk" target="_blank" class="telegram">
+        <i class="fab fa-telegram"></i> Telegram
+      </a>
+      <a href="https://www.facebook.com/share/1DPZ2TRWDu/" target="_blank" class="facebook">
+        <i class="fab fa-facebook-f"></i> Facebook
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    const particles = [];
+    const particleCount = 140; // Slightly more for richer effect
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+
+      reset() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * 0.7;
+        this.vy = (Math.random() - 0.5) * 0.7;
+        this.size = Math.random() * 4 + 1.5;
+        this.alpha = Math.random() * 0.6 + 0.4;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if(this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
+          this.reset();
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(255, 180, 100, ${this.alpha})`; // Warmer, fiery tone
+        ctx.fill();
+      }
+    }
+
+    for(let i = 0; i < particleCount; i++){
+      particles.push(new Particle());
+    }
+
+    function animate() {
+      ctx.clearRect(0,0,width,height);
+      for(let p of particles){
+        p.update();
+        p.draw();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
